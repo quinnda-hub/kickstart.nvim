@@ -266,6 +266,22 @@ require('lazy').setup({
     end,
   },
 
+  -- Lean ---------------------------------------------------------------------
+  -- The one exception to "no LSP": Lean is near-unusable without its
+  -- infoview. Starts its own language server (via the project's toolchain),
+  -- no lspconfig needed. Keys live in after/ftplugin/lean.lua.
+  {
+    'Julian/lean.nvim',
+    tag = 'nvim-0.11', -- main needs nvim 0.12+; drop this line after upgrading
+    event = { 'BufReadPre *.lean', 'BufNewFile *.lean' },
+    ---@type lean.Config
+    opts = {
+      -- The suggested mappings use <LocalLeader>, which is <Space> here and
+      -- would shadow <leader>r/s/v/x/t in Lean buffers.
+      mappings = false,
+    },
+  },
+
   -- Formatting ---------------------------------------------------------------
   {
     'stevearc/conform.nvim',
